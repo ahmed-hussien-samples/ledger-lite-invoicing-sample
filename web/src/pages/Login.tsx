@@ -15,15 +15,17 @@ export function Login() {
   const [demo, setDemo] = useState<{ email: string; role: string }[]>([]);
   useEffect(() => { api('/public').then((p) => setDemo(p.demoUsers)).catch(() => {}); }, []);
   return (
-    <div className="flex min-h-full items-center justify-center p-4">
-      <div className="absolute end-3 top-3 flex gap-2">
+    <div className="relative flex min-h-full items-center justify-center p-4">
+      <img src={import.meta.env.BASE_URL + 'img/desk.jpg'} alt="" className="absolute inset-0 h-full w-full object-cover" />
+      <div className="absolute inset-0" style={{ background: 'rgba(8,24,15,0.62)' }} />
+      <div className="absolute end-3 top-3 z-10 flex gap-2 [&_button]:bg-card">
         {config.languages.enabled.length > 1 && <Button variant="outline" size="sm" onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}>{lang === 'en' ? 'العربية' : 'English'}</Button>}
         <Button variant="outline" size="sm" aria-label={t('theme')} onClick={toggle}>{mode === 'dark' ? <Sun size={16} /> : <Moon size={16} />}</Button>
       </div>
-      <Card className="w-full max-w-sm p-6">
+      <Card className="relative z-10 w-full max-w-sm p-6 shadow-xl">
         <div className="mb-6 flex flex-col items-center gap-2 text-center">
           <img src={mode === 'dark' ? config.brand.logoDark : config.brand.logo} alt="" className="h-14 w-14" />
-          <h1 className="text-xl font-semibold">{l(config.brand.name)}</h1>
+          <h1 className="text-2xl font-semibold">{l(config.brand.name)}</h1>
           <p className="text-sm text-muted-foreground">{l(config.brand.tagline)}</p>
         </div>
         <form className="space-y-4" onSubmit={async (e) => { e.preventDefault(); setBusy(true); setErr(''); try { await login(email, password); } catch (x: any) { setErr(x.message); } finally { setBusy(false); } }}>

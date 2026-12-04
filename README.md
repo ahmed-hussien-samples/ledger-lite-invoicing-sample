@@ -13,3 +13,6 @@ Each browser gets its own private demo workspace, seeded on first visit. "Reset 
 Live: https://ahmed-hussien-samples.github.io/ledger-lite-invoicing-sample/
 
 Run: `cd web && npm i && VITE_API_URL=<api url> npm run dev`. API secrets: DATABASE_URL, ADMIN_KEY, SESSION_SECRET. Demo-only password hashing, not for real accounts.
+
+## Image credits
+Login photo: "Desktop with laptop and calculator (Unsplash).jpg", CC0, https://commons.wikimedia.org/wiki/File:Desktop_with_laptop_and_calculator_(Unsplash).jpg

@@ -12,7 +12,9 @@
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-danger: var(--danger);
-  --font-sans: "Segoe UI", Tahoma, "Noto Sans Arabic", "Noto Sans", system-ui, -apple-system, Arial, sans-serif;
+  --font-sans: "IBM Plex Sans", "Segoe UI", Tahoma, "Noto Sans Arabic", "Noto Sans", system-ui, -apple-system, Arial, sans-serif;
+  --font-serif: "IBM Plex Serif", Georgia, "Noto Naskh Arabic", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 html, body, #root { height: 100%; }
 body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); }
@@ -23,3 +25,6 @@ body { background: var(--background); color: var(--foreground); font-family: var
   .print-area { position: absolute; inset: 0; background: #fff !important; color: #000 !important; padding: 24px; box-shadow: none !important; max-width: none !important; border: 0 !important; }
   .no-print { display: none !important; }
 }
+
+h1, h2 { font-family: var(--font-serif); }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
